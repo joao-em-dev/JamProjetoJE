@@ -28,20 +28,26 @@ controla_player = function ()
 	// Aplicando a gravidade
 	vsp = vsp + grv
 	
-	// verificação importante, se eu estou no chão e se eu apertei pra pular, então eu 
-	// posso pular se estiver colidindo com um obj_colisor
-	if (place_meeting(x,y+1, obj_colisao)) && (_key_jump)
+	// Só pula se o bloco abaixo estiver visível, ou seja nao posso pular nos blocos do passado quando estou no presente
+	var _bloco_abaixo = instance_place(x, y + 1, obj_colisao);
+	if (_bloco_abaixo != noone && _bloco_abaixo.visible) && (_key_jump)
 	{
 		// essa é minha potencia do pulo
 		vsp = -6
 	}
 	
 	// iniciando a colisão horizontal
-	if (place_meeting(x + hsp, y, obj_colisao))
+	var _bloco_hor = instance_place(x + hsp, y, obj_colisao);
+	//Só colide se o bloco encontrado estiver visível blocos horizontais ao player
+	if (_bloco_hor != noone && _bloco_hor.visible)
 	{
-		while (!place_meeting(x + sign(hsp), y, obj_colisao))
+		while (true)
 		{
-			 // Aproxima meu player pixel por pixel até encostar
+			var _proximo_bloco = instance_place(x + sign(hsp), y, obj_colisao);
+			if (_proximo_bloco != noone && _proximo_bloco.visible) {
+				break; // Se o próximo bloco visível estiver colando, para o loop
+			}
+			// Aproxima meu player pixel por pixel até encostar
 			x = x + sign(hsp);
 		}
 		// se eu encostei eu paro a velocidade
@@ -50,19 +56,20 @@ controla_player = function ()
 	x = x + hsp; // Aplica o movimento horizontal final
 	
 	// iniciando a colisão vertical
-// checando se o x e y do meu player + a velocidade vertical está colidindo com um bloco colisor
-	if (place_meeting(x, y + vsp, obj_colisao))
+	var _bloco_ver = instance_place(x, y + vsp, obj_colisao);
+	//Só colide se o bloco encontrado estiver visível e estiver na vertical
+	if (_bloco_ver != noone && _bloco_ver.visible)
 	{
-	    while (!place_meeting(x, y + sign(vsp), obj_colisao))
+	    while (true)
 	    {
-			 // Aproximo o meu player pixel por pixel até encostar no chão/teto
+			var _proximo_bloco_v = instance_place(x, y + sign(vsp), obj_colisao);
+			if (_proximo_bloco_v != noone && _proximo_bloco_v.visible) {
+				break; // Se o próximo bloco visível estiver colando, para o loop
+			}
+			// Aproximo o meu player pixel por pixel até encostar no chão/teto
 	        y = y + sign(vsp);
 	    }
 	    vsp = 0; // Para a velocidade ao encostar
 	}
 	y = y + vsp; // Aplica o movimento vertical final
-	
-	//y = clamp(y, 0 + sprite_width, room_height)
-	// limitando o jogador de sair da room pela esquerda e direita
-	x = clamp(x, sprite_width/2, room_width-sprite_width/2)
 }

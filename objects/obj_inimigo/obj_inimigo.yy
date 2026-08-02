@@ -6,8 +6,8 @@
   "name":"obj_inimigo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Instancias",
+    "path":"folders/Objects/Instancias.yy",
   },
   "parentObjectId":null,
   "persistent":false,
