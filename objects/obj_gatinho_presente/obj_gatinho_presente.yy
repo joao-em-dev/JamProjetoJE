@@ -1,13 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"obj_inimigo",
-  "eventList":[],
+  "%Name":"obj_gatinho_presente",
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
-  "name":"obj_inimigo",
+  "name":"obj_gatinho_presente",
   "overriddenProperties":[],
   "parent":{
-    "name":"Instancias",
-    "path":"folders/Objects/Instancias.yy",
+    "name":"objpresente",
+    "path":"folders/Objects/level e design/Escolhas/objpresente.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -27,10 +29,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_player",
-    "path":"sprites/spr_player/spr_player.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

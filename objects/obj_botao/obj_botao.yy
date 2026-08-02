@@ -6,8 +6,8 @@
   "name":"obj_botao",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"level e design",
+    "path":"folders/Objects/level e design.yy",
   },
   "parentObjectId":null,
   "persistent":false,
